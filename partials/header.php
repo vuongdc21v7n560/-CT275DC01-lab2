@@ -28,7 +28,20 @@ function get_database_connection(): ?PDO
         return $pdo;
     }
 
-    // Tạo đối tượng PDO để kết nối đến database
+    $dbhost = 'localhost';
+    $dbname = 'ct275_lab2';
+    $dbuser = 'postgres';
+    $dbpass = '1'; 
+
+    try {
+        $dsn = "pgsql:host=$dbhost;dbname=$dbname";
+        $pdo = new PDO($dsn, $dbuser, $dbpass, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        ]);
+    } catch (PDOException $e) {
+        exit("Lỗi kết nối CSDL: " . $e->getMessage());
+    }
 
     return $pdo;
 }
